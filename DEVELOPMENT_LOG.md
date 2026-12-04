@@ -211,3 +211,91 @@ Creating the database first helps establish the foundation before implementing:
 - Database Relationships
 - API Development
 - Authentication
+
+
+# FastAPI ↔ PostgreSQL Connection
+
+## Objective
+
+Connect FastAPI application to PostgreSQL database using SQLAlchemy.
+
+## Files Created
+
+backend/.env
+
+backend/app/database/database.py
+
+backend/app/core/config.py
+
+backend/app/main.py
+
+## Database Configuration
+
+```env
+DATABASE_URL=postgresql+psycopg2://postgres:******@localhost:5432/mobile_recharge_d**```
+
+## SQLAlchemy Components Lea**ed
+
+### Engine
+
+Responsible for c**necting to PostgreSQL.
+
+```python**ngine = create_engine(DATABASE_UR**
+```
+
+---
+
+### SessionLocal
+
+Resp**sible for creating database sessi**s.
+
+```python
+SessionLocal = sess**nmaker(...)
+```
+
+---
+
+### Base
+
+P**ent class for ORM models.
+
+```pyt**n
+Base = declarative_base()
+```
+
+**-
+
+### get_db()
+
+Provides databas**session for APIs.
+
+```python
+def **t_db():
+```
+
+---
+
+## Test Query
+
+**ecuted:
+
+```sql
+SELECT current_da**base();
+```
+
+Response:
+
+```json
+{** "status":"success",
+  "database"**mobile_recharge_db"
+}
+```
+
+## Lea**ing
+
+FastAPI
+↓
+SQLAlchemy Engine
+**Database Session
+↓
+PostgreSQL
